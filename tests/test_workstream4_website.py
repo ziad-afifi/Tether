@@ -83,7 +83,9 @@ def test_index_html_content_and_no_external_cdns() -> None:
         assert url in html, f"Expected URL missing from index.html: {url}"
 
     # Required metadata & UI elements
-    assert "Desknit — Lightweight Local Control Center" in html
+    assert "Desknit — Open-Source Local Desktop Control Center" in html
+    assert '<link rel="canonical" href="https://desknit-website.vercel.app/" />' in html
+    assert '"@type": "SoftwareApplication"' in html
     assert 'id="theme-toggle"' in html
     assert 'id="cta-windows"' in html
     assert 'id="cta-linux"' in html

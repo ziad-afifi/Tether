@@ -1,27 +1,59 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Desknit — Lightweight Local Control Center &amp; Local LLM Ops Worker</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desknit — Open-Source Local Desktop Control Center</title>
   <meta
     name="description"
-    content="Lightweight native desktop control center for Ubuntu and Windows (~70 MB backend, ~150 MB total RAM, no Electron). Manage quick actions, live logs, safe sudo workflows, any local LLM or OpenAI-compatible API, MCP, and zero-login Cloudflare Quick Tunnels."
+    content="Desknit is an open-source local desktop control center for Windows &amp; Linux PC management. Built with Python &amp; FastAPI for local LLM &amp; Ollama ops."
   />
-  <meta property="og:title" content="Desknit — Lightweight Local Control Center &amp; Local LLM Ops Worker" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Ziad Afifi" />
+  <link rel="canonical" href="https://desknit-website.vercel.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://desknit-website.vercel.app/" />
+  <meta property="og:site_name" content="Desknit" />
+  <meta property="og:title" content="Desknit — Open-Source Local Desktop Control Center" />
   <meta
     property="og:description"
-    content="Native Ubuntu &amp; Windows developer control center (~70 MB backend, ~150 MB total RAM). Zero Electron, zero boot autostart, mandatory approval gate, and built-in MCP agent channel."
+    content="Desknit is an open-source local desktop control center for Windows &amp; Linux PC management. Built with Python &amp; FastAPI for local LLM &amp; Ollama ops."
   />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="./assets/og-card.png" />
+  <!-- Using existing preview-lite.png; replace with a dedicated 1200x630px image at website/assets/og-card.png when available -->
+  <meta property="og:image" content="https://desknit-website.vercel.app/assets/preview-lite.png" />
+
+  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Desknit — Lightweight Local Control Center &amp; Local LLM Ops Worker" />
+  <meta name="twitter:title" content="Desknit — Open-Source Local Desktop Control Center" />
   <meta
     name="twitter:description"
-    content="Native desktop control center (~70 MB backend, ~150 MB total RAM, no Electron) with live ANSI logs, 3-tier safe sudo, any local LLM (auto-idle) or OpenAI-compatible API, and MCP agent channel."
+    content="Desknit is an open-source local desktop control center for Windows &amp; Linux PC management. Built with Python &amp; FastAPI for local LLM &amp; Ollama ops."
   />
-  <meta name="twitter:image" content="./assets/og-card.png" />
+  <meta name="twitter:image" content="https://desknit-website.vercel.app/assets/preview-lite.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Desknit",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, Linux",
+    "url": "https://desknit-website.vercel.app/",
+    "codeRepository": "https://github.com/ziad-afifi/Desknit",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Ziad Afifi"
+    }
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
   <meta name="google-site-verification" content="bsTb9NzKg_-kORUdxTXGw5Z784xVaJ0kIeMVG2vszyw" />
@@ -91,7 +123,7 @@
           <span id="detected-os-pill" class="pill pill-os">Choose your platform</span>
         </div>
 
-        <h1 class="hero-title">Your local developer control center, minus the Electron bloat.</h1>
+        <h1 class="hero-title">Desknit: Your local developer control center, minus the Electron bloat.</h1>
         <p class="hero-subtitle">
           A calm, native desktop cockpit for Ubuntu and Windows running in <strong>~150 MB total RAM</strong>
           (~70 MB backend · no Electron).
@@ -487,7 +519,7 @@ sudo apt install ./desknit-ubuntu-amd64.deb</code></pre>
           >
             <div class="optional-grid">
               <div class="optional-card">
-                <h4>First-Run LLM Choice (Any Size)</h4>
+                <h3>First-Run LLM Choice (Any Size)</h3>
                 <p>
                   Pick <strong>Ollama Native</strong> (any installed model size, auto-sleeps to <strong>0 MB VRAM</strong>, Auto-Wake, optional
                   <code class="inline-code">Modelfile.desknit-worker</code>), a local OpenAI-compatible server with no API key
@@ -497,7 +529,7 @@ sudo apt install ./desknit-ubuntu-amd64.deb</code></pre>
                 </p>
               </div>
               <div class="optional-card">
-                <h4>Remote Tunnels (Zero Login)</h4>
+                <h3>Remote Tunnels (Zero Login)</h3>
                 <p>
                   Enable the 1-click auto-downloaded <strong>Cloudflare Quick Tunnel</strong> on isolated port
                   <code class="inline-code">7741</code>, or connect your own optional <strong>Tailscale Funnel</strong>.
