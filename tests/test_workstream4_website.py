@@ -19,6 +19,7 @@ WEBSITE_DIR = REPO_ROOT / "website"
 
 REQUIRED_FILES = (
     "index.html",
+    "google7b366f00bce1460e.html",
     "styles.css",
     "app.js",
     "vercel.json",
@@ -100,8 +101,14 @@ def test_index_html_content_and_no_external_cdns() -> None:
     assert "sha256sum -c SHA256SUMS.txt --ignore-missing" in html
     assert "X-Desknit-Token" in html
 
-    # Zero external CDN scripts or stylesheets
-    assert not re.search(r'<script[^>]+src=["\']https?://', html, re.IGNORECASE)
+    # Google site verification, Analytics (gtag.js), and copyright footer
+    assert 'name="google-site-verification" content="bsTb9NzKg_-kORUdxTXGw5Z784xVaJ0kIeMVG2vszyw"' in html
+    assert "https://www.googletagmanager.com/gtag/js?id=G-X1C0VMFJ5R" in html
+    assert "© 2026 Desknit (Ziad Afifi). Open-source under the MIT License." in html
+
+    # Zero external CDN scripts or stylesheets (except allowed Google Analytics gtag.js)
+    external_scripts = re.findall(r'<script[^>]+src=["\'](https?://[^"\']+)["\']', html, re.IGNORECASE)
+    assert external_scripts == ["https://www.googletagmanager.com/gtag/js?id=G-X1C0VMFJ5R"]
     assert not re.search(
         r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']https?://',
         html,
@@ -156,6 +163,7 @@ def test_relative_assets_exist_and_serve_over_http() -> None:
         try:
             for path in (
                 "/",
+                "/google7b366f00bce1460e.html",
                 "/styles.css",
                 "/app.js",
                 "/assets/favicon.svg",

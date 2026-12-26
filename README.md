@@ -88,4 +88,4 @@ Both scripts are non-destructive and never install boot autostart entries. Pass 
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Copyright © 2026 Ziad Afifi. Released under the MIT License — see [LICENSE](LICENSE).
